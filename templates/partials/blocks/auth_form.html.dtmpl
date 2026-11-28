@@ -5,13 +5,14 @@
   (src/Identity/templates/partials/blocks/auth_form.html.dtmpl); only the classes here are the theme's.
   The one exception is `overridesFrom`: it NAMES where the page's field texts are, and the platform's form widget
   applies only a label and a help text from there, to fields the form has, in the page's language.
-  An invitation link that is no longer good shows nothing of the invitation (no eyebrow, heading, intro or help).
+  A link that is no longer good shows nothing of what it was for (no eyebrow, heading, intro or help); the heading
+  names the invitation only on the invitation form.
 {endcomment}
 <section class="block-auth-form d-flex justify-content-center py-5">
   <div class="card shadow-sm border-0 w-100" style="max-width: 400px;">
   <div class="card-body p-4">
     {if:flashes.token_invalid}
-      <h1 class="h4 mb-4">This invitation link is no longer valid.</h1>
+      {if:block.form=`invitation_accept`}<h1 class="h4 mb-4">This invitation link is no longer valid.</h1>{endif}
     {else}
       {if:block.eyebrow}<p class="text-uppercase text-secondary small fw-semibold mb-2">{var:block.eyebrow escape}</p>{endif}
       {if:block.heading}<h1 class="h4 mb-4">{var:block.heading escape}</h1>{endif}
