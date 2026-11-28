@@ -5,18 +5,23 @@
   (src/Identity/templates/partials/blocks/auth_form.html.dtmpl); only the classes here are the theme's.
   The one exception is `overridesFrom`: it NAMES where the page's field texts are, and the platform's form widget
   applies only a label and a help text from there, to fields the form has, in the page's language.
+  An invitation link that is no longer good shows nothing of the invitation (no eyebrow, heading, intro or help).
 {endcomment}
 <section class="block-auth-form d-flex justify-content-center py-5">
   <div class="card shadow-sm border-0 w-100" style="max-width: 400px;">
   <div class="card-body p-4">
-    {if:block.eyebrow}<p class="text-uppercase text-secondary small fw-semibold mb-2">{var:block.eyebrow escape}</p>{endif}
-    {if:block.heading}<h1 class="h4 mb-4">{var:block.heading escape}</h1>{endif}
+    {if:flashes.token_invalid}
+      <h1 class="h4 mb-4">This invitation link is no longer valid.</h1>
+    {else}
+      {if:block.eyebrow}<p class="text-uppercase text-secondary small fw-semibold mb-2">{var:block.eyebrow escape}</p>{endif}
+      {if:block.heading}<h1 class="h4 mb-4">{var:block.heading escape}</h1>{endif}
+    {endif}
     {if:block.form=`login`}
       {if:error.reason}{unless:flashes.error}<div class="alert alert-warning">Please sign in to continue.</div>{endunless}{endif}
     {endif}
     {loop:flashes.error}<div class="alert alert-danger">{var:item.message}</div>{endloop}
     {loop:flashes.success}<div class="alert alert-success">{var:item.message}</div>{endloop}
-    {if:block.intro}<p class="text-body-secondary">{var:block.intro escape}</p>{endif}
+    {unless:flashes.token_invalid}{if:block.intro}<p class="text-body-secondary">{var:block.intro escape}</p>{endif}{endunless}
 
     {if:block.form=`login`}{widget:form:`identity.login` overridesFrom=`block.field_texts`}{endif}
     {if:block.form=`register`}
@@ -33,7 +38,7 @@
     {endif}
     {if:block.form=`invitation_accept`}
       {if:flashes.token_invalid}
-        <p class="text-body-secondary" role="status" data-token-invalid>This invitation link is no longer valid. Ask the person who invited you to send a new one.</p>
+        <p class="text-body-secondary" role="status" data-token-invalid>Ask the person who invited you to send a new one.</p>
       {else}
         {unless:flashes.success}
           <p class="text-body-secondary" role="status" data-token-missing hidden>Open this page from the link in your invitation.</p>
@@ -45,7 +50,7 @@
     {if:block.form=`password_reset_confirm`}<script src="/site-scripts/token-link.js" defer></script>{endif}
     {if:block.form=`verify_email`}<script src="/site-scripts/token-link.js" defer></script>{endif}
 
-    {if:block.help}<p class="text-muted small mt-3">{var:block.help escape}</p>{endif}
+    {unless:flashes.token_invalid}{if:block.help}<p class="text-muted small mt-3">{var:block.help escape}</p>{endif}{endunless}
 
     {if:block.form=`login`}
       {if:registration.open}{if:routes.register}<p class="text-center text-muted small mt-3 mb-0">No account? <a href="{var:routes.register href}">Register</a></p>{endif}{endif}
