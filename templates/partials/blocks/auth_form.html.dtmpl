@@ -61,7 +61,9 @@
     {if:block.form=`register`}
       {if:routes.login}<p class="text-center text-muted small mt-3 mb-0">Already have an account? <a href="{var:routes.login href}">Sign in</a></p>{endif}
     {endif}
-    {comment}The password change is for someone already signed in: no way back to the sign-in from it.{endcomment}
+    {comment}The password change is for someone already signed in: no way back to the sign-in from it, but signing out
+      is the way out for a person who will not change it now.{endcomment}
+    {if:block.form=`password_change`}{if:routes.logout}<p class="text-center text-muted small mt-3 mb-0"><a href="{var:routes.logout href}">Sign out</a></p>{endif}{endif}
     {unless:block.form=`login`}{unless:block.form=`register`}{unless:block.form=`password_change`}
       {if:routes.login}<p class="text-center text-muted small mt-3 mb-0"><a href="{var:routes.login href}">Back to sign in</a></p>{endif}
     {endunless}{endunless}{endunless}
