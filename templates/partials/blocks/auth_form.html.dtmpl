@@ -30,6 +30,7 @@
     {endif}
     {if:block.form=`password_reset_request`}{unless:flashes.success}{widget:form:`identity.password_reset_request` overridesFrom=`block.field_texts`}{endunless}{endif}
     {if:block.form=`password_reset_confirm`}{unless:flashes.success}{widget:form:`identity.password_reset_confirm` overridesFrom=`block.field_texts`}{endunless}{endif}
+    {if:block.form=`password_change`}{unless:flashes.success}{widget:form:`identity.password_change` overridesFrom=`block.field_texts`}{endunless}{endif}
     {if:block.form=`verify_email`}
       {unless:flashes.success}
         {widget:form:`identity.verify_email` overridesFrom=`block.field_texts`}
@@ -60,9 +61,10 @@
     {if:block.form=`register`}
       {if:routes.login}<p class="text-center text-muted small mt-3 mb-0">Already have an account? <a href="{var:routes.login href}">Sign in</a></p>{endif}
     {endif}
-    {unless:block.form=`login`}{unless:block.form=`register`}
+    {comment}The password change is for someone already signed in: no way back to the sign-in from it.{endcomment}
+    {unless:block.form=`login`}{unless:block.form=`register`}{unless:block.form=`password_change`}
       {if:routes.login}<p class="text-center text-muted small mt-3 mb-0"><a href="{var:routes.login href}">Back to sign in</a></p>{endif}
-    {endunless}{endunless}
+    {endunless}{endunless}{endunless}
   </div>
   </div>
 </section>
