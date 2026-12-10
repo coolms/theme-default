@@ -13,6 +13,10 @@ major number means here.
 
 ### Added
 
+- A password change page, `/password-change`: one `auth_form` block with the platform's `password_change` form, seeded
+  like the other sign-in pages. The sign-in sends an account that must change its password first here, with where it
+  was going; after the change it goes on there. A signed-in person can change their own password here too. It offers
+  no way back to the sign-in.
 - The header's language switcher is a dropdown of real links, drawn by `{widget:language_switcher}`: a globe and the
   current language, each language named in its own and the interface's, `hreflang` and `lang` on each link and
   `aria-current` on the current one; it opens without JS, and at phone width shows the globe and the code. No flags.

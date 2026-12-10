@@ -128,3 +128,18 @@ pages:
         heading: You are invited
         intro: >-
           An account has been prepared for you. Choose a password to take it.
+
+  # Where a sign-in lands while the account must change its password first (an account made by an administrator,
+  # or a password an administrator set): the platform's sign-in sends here with `?next=`, and after the change
+  # the person goes on there. Also where a signed-in person changes their own. No heading or intro: the form
+  # declares its own title and description, in the reader's language.
+  - path: password-change
+    locale: en
+    title: Change password
+    order: 107
+    body: pages/auth.html
+    contentType: landing
+    system: true
+    blocks:
+      - type: auth_form
+        form: password_change
