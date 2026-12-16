@@ -15,6 +15,8 @@ major number means here.
 
 ### Added
 
+- The invitation mail's words and look, `emails/messages/invitation.html.dtmpl`, used for a section with this theme and for
+  every theme that has none of its own.
 - The header's language switcher is a dropdown of real links, drawn by `{widget:language_switcher}`: a globe and the
   current language, each language named in its own and the interface's, `hreflang` and `lang` on each link and
   `aria-current` on the current one; it opens without JS, and at phone width shows the globe and the code. No flags.
