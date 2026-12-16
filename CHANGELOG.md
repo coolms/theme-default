@@ -15,6 +15,8 @@ major number means here.
 
 ### Added
 
+- The invitation mail's words and look, `emails/messages/invitation.html.dtmpl`, used for a section with this theme and for
+  every theme that has none of its own.
 - A password change page, `/password-change`: one `auth_form` block with the platform's `password_change` form, seeded
   like the other sign-in pages. The sign-in sends an account that must change its password first here, with where it
   was going; after the change it goes on there. A signed-in person can change their own password here too. It offers
