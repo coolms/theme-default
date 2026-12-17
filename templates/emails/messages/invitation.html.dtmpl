@@ -13,6 +13,6 @@
 <p style="margin:0 0 18px;">
   <a href="{var:link escape}" style="display:inline-block; padding:12px 20px; background:#111827; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:600;">Accept the invitation</a>
 </p>
-<p style="margin:0 0 8px; color:#4b5563; font-size:14px;">The link works once and for {var:ttlDays} day(s). If the button does not open, copy this address into your browser:</p>
+<p style="margin:0 0 8px; color:#4b5563; font-size:14px;">The link works once and for {if:ttlDays=`1`}one day{else}{var:ttlDays} days{endif}. If the button does not open, copy this address into your browser:</p>
 <p style="margin:0 0 18px; word-break:break-all; font-size:13px;"><a href="{var:link escape}" style="color:#1d4ed8;">{var:link escape}</a></p>
 <p style="margin:0; color:#6b7280; font-size:13px;">If you did not expect this, you can ignore it: the invitation ends by itself and nothing else happens.</p>
