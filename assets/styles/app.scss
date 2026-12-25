@@ -18,6 +18,12 @@ main {
     flex: 1;
 }
 
+// A picture in a page's text is never wider than the text.
+.page-content img {
+    max-width: 100%;
+    height: auto;
+}
+
 // Navbar active link indicator
 .navbar-nav .nav-link.active {
     font-weight: 600;
