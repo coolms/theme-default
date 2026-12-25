@@ -9,7 +9,9 @@ major number means here.
 
 ### Changed
 
-- The invitation mail says "7 days" or "one day", not "7 day(s)".
+- The invitation mail reads as the platform's own: its button is "Accept invitation", as on the page it opens, its
+  sentence says what accepting does, and the link's period is "7 days" or "1 day". It names the section one is invited
+  to.
 - The invitation page says at once when its link is no longer valid, before anything is typed, and names the address a
   good one was sent to. It asks the platform's check; without it the page is as before.
 - katex `^0.19.1` (was `^0.18.11`, a deprecated release).
