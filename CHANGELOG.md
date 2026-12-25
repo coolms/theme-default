@@ -13,6 +13,7 @@ major number means here.
 - The invitation page says at once when its link is no longer valid, before anything is typed, and names the address a
   good one was sent to. It asks the platform's check; without it the page is as before.
 - katex `^0.19.1` (was `^0.18.11`, a deprecated release).
+- es-toolkit 1.53.2 (was 1.47.1), which the diagrams bring along: the release that clears GHSA-mc5p-3gj7-h877.
 
 ### Added
 
