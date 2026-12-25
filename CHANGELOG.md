@@ -33,6 +33,8 @@ major number means here.
 
 ### Fixed
 
+- A picture in the text of a page, a post or a docs page is never wider than the text. A picture at its original size ran
+  over the right edge of the page.
 - Lazy chunks load from where the theme is published: the build uses a relative base, so the chunks that math
   and diagrams import, and their stylesheets, resolve next to the entry rather than at `/assets/`, where they answered
   404 and math and diagrams were never drawn.
