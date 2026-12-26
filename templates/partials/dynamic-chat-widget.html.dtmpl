@@ -34,6 +34,7 @@
 .coolms-lc__send:disabled{background:#9ca3af;cursor:default}
 .coolms-lc__attach{flex:0 0 auto;border:0;border-radius:8px;background:#eef2ff;color:#2563eb;padding:.45rem .55rem;font-size:1rem;line-height:1;cursor:pointer}
 .coolms-lc__attach:hover{background:#e0e7ff}
+.coolms-lc__attach svg{display:block;width:16px;height:16px;fill:currentColor}
 .coolms-lc__pending{display:flex;flex-wrap:wrap;gap:.3rem}
 .coolms-lc__chip{display:inline-flex;align-items:center;gap:.25rem;background:#eef2ff;color:#3730a3;border-radius:999px;padding:.2rem .5rem;font-size:.78rem;max-width:100%;word-break:break-all}
 .coolms-lc__chip--up{background:#f3f4f6;color:#6b7280;font-style:italic}
@@ -61,7 +62,7 @@
       <button type="button" class="coolms-lc__close" data-lc="close" aria-label="Close chat">&times;</button>
     </div>
     <form class="coolms-lc__form" data-lc="prechat" hidden>
-      <p>Hi! Leave your details and a message — we'll get right back to you.</p>
+      <p>Hi! Leave your details and a message. We'll get right back to you.</p>
       <!-- Filled from the form definition (GET /config -> items). The fields a
            visitor sees, their types, their order and their words are declared
            on the server; this is the surface that draws them. The fallback
@@ -87,9 +88,9 @@
       <div class="coolms-lc__pending" data-lc="pending" hidden></div>
       <p class="coolms-lc__err" data-lc="composer-err" hidden></p>
       <div class="coolms-lc__inrow">
-        <button type="button" class="coolms-lc__attach" data-lc="attach" aria-label="Attach a file" title="Attach a file">📎</button>
+        <button type="button" class="coolms-lc__attach" data-lc="attach" aria-label="Attach a file" title="Attach a file"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/></svg></button>
         <input class="coolms-lc__file-input" data-lc="file" type="file" multiple hidden>
-        <input class="coolms-lc__input" data-lc="text" type="text" placeholder="Type a message…" autocomplete="off">
+        <input class="coolms-lc__input" data-lc="text" type="text" placeholder="Type a message" autocomplete="off">
         <button type="submit" class="coolms-lc__send" data-lc="send">Send</button>
       </div>
     </form>

@@ -9,6 +9,8 @@ major number means here.
 
 ### Changed
 
+- The chat window of the website greets in two plain sentences, and its button for a file shows a drawn paper clip in
+  the button's own colour. An emoji looked different on every system.
 - The invitation mail reads as the platform's own: its button is "Accept invitation", as on the page it opens, its
   sentence says what accepting does, and the link's period is "7 days" or "1 day". It names the section one is invited
   to.
